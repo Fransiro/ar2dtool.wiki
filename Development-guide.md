@@ -4,20 +4,25 @@ This guide explain how to develop WebAR2DTool on eclipse.
 # Table of Contents
 1. [Install Eclipse](#installEclipse)
 2. [Import the project](#importProject)  
-3. [Run developer server](#runServer)
-4. [Important files](#importantFiles)  
+3. [Configure WebAR2DTool](#configureWebAR2DTool)
+4. [Run developer server](#runServer)
+5. [Important files](#importantFiles)  
 
-## Install Eclipse. <a name="installEclipse"></a>  
+## 1) Install Eclipse. <a name="installEclipse"></a>  
 The firts step is install eclipse.  
 Download from: http://www.eclipse.org/downloads/  
 Follow the next installation manual and install it: https://wiki.eclipse.org/Eclipse/Installation  
 
-## Import the project.<a name="importProject"></a>  
+## 2) Import the project.<a name="importProject"></a>  
 Go to "File" -> "Import" in the open window select "Maven" and click on "Existing Maven Project", on next step choose the root directory (where the pom.xml of WebAR2DTool project is located) and click finish.  
 The project is imported.  
 ![Import_WebAR2DTool_Maven_Project](images/development/import_maven.png "Import WebAR2DTool Maven Project")
 
-## Run developer server.<a name="runServer"></a>  
+## 3) Configure WebAR2DTool <a name="configureWebAR2DTool"></a>  
+For configure WebAR2DTool follow the link:  
+[Configure WebAR2DTool](https://github.com/idafensp/ar2dtool/blob/master/webAppProject/README.MD#configuration)
+
+## 4) Run developer server.<a name="runServer"></a>  
 In this section will explain how to run the web application for developing it.  
 Navigate on project explorer "src" -> "main" -> "webapp" do right click on index.jsp and click on "Run as" -> "Run on Server".   
 Choose your web java server.  
@@ -34,4 +39,16 @@ On Eclipse appear new tab with the URL for development, if you prefer you can pu
 For configure the tomcat server (for choose port or other options) visit the next webpage:  
 http://tomcat.apache.org/tomcat-8.0-doc/config/index.html  
 
-## Important files. <a name="importantFiles"></a>   
+## 5) Important files. <a name="importantFiles"></a>   
+1. index.jsp:  
+  Location: src/main/webapp/index.jsp  
+  This file contains the HTML of WebAR2DTool (Include configuration container).  
+2. AR2DToolMethods class:  
+  Location: src/main/java  Java package: es.upm.oeg.webAR2DTool.services.AR2DToolMethods  
+  This class contains the RESTFul services.
+3. AR2DToolManager class:
+  Location: src/main/java  Java package: es.upm.oeg.webAR2DTool.managers.AR2DToolManager  
+  This class contains the code that manage each session ID.
+4. WebAR2DToolThread class:  
+  Location: src/main/java  Java package: es.upm.oeg.webAR2DTool.threads.WebAR2DToolThread  
+  The thread that executes AR2DTool for generate the images.
